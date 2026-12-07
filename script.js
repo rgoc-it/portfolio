@@ -1,15 +1,15 @@
-const arrowContainer = document.getElementById("containerngarrow");
+const arrowContainer = document.getElementById("projectsLinkWrap");
 
 arrowContainer.addEventListener("mouseenter", function() {
-    arrowContainer.classList.add("is-hovered");
+    arrowContainer.classList.add("isHovered");
 });
 
 arrowContainer.addEventListener("mouseleave", function() {
-    arrowContainer.classList.remove("is-hovered");
+    arrowContainer.classList.remove("isHovered");
 });
 
-const filterButtons = document.querySelectorAll(".iskinita");
-const projectCards = document.querySelectorAll("#motherearth > div");
+const filterButtons = document.querySelectorAll(".filterButton");
+const projectCards = document.querySelectorAll("#projectGrid > div");
 
 filterButtons.forEach(function(button) {
     button.addEventListener("click", function() {
@@ -23,34 +23,33 @@ filterButtons.forEach(function(button) {
             }
         });
 
-        document.querySelector(".iskinita.active").classList.remove("active");
+        document.querySelector(".filterButton.active").classList.remove("active");
         button.classList.add("active");
     });
 });
 
-const cardPopup = document.getElementById("blurrycardpopup");
-const popupImage = document.getElementById("popupimage");
-const closePopup = document.getElementById("closepopup");
-const popupCategory = document.getElementById("popupcategory");
-const popupTitle = document.getElementById("popuptitle");
-const popupDescription = document.getElementById("popupdescription");
-const popupTags = document.getElementById("popuptags");
+const cardPopup = document.getElementById("popup");
+const popupImage = document.getElementById("popupImage");
+const closePopup = document.getElementById("popupClose");
+const popupCategory = document.getElementById("popupCategory");
+const popupTitle = document.getElementById("popupTitle");
+const popupDescription = document.getElementById("popupDescription");
+const popupTags = document.getElementById("popupTags");
 
 projectCards.forEach(function(card) {
     card.addEventListener("click", function() {
         const cardImage = card.querySelector("img");
-        const cardCategory = card.querySelector(".usa").textContent;
-        const cardTitle = card.querySelector(".duha").textContent;
-        const cardDescription = card.querySelector(".tulo").textContent;
+        const cardCategory = card.querySelector(".projectCategory").textContent;
+        const cardTitle = card.querySelector(".projectName").textContent;
+        const cardDescription = card.querySelector(".projectDescription").textContent;
 
         popupImage.src = cardImage.src;
-        popupImage.alt = cardImage.alt;
-        popupCategory.textContent = cardCategory.split("━━")[1].trim();
+        popupCategory.textContent = cardCategory.split(" - ")[1].trim();
         popupTitle.textContent = cardTitle;
         popupDescription.textContent = cardDescription;
         popupTags.textContent = "";
 
-        card.querySelectorAll(".aposatuhod, .aposapaa").forEach(function(tag) {
+        card.querySelectorAll(".projectTagPrimary, .projectTagSecondary").forEach(function(tag) {
             const popupTag = document.createElement("span");
             popupTag.textContent = tag.textContent;
             popupTags.appendChild(popupTag);
